@@ -6,6 +6,7 @@ import (
 	"log"
 	"math/rand"
 	"net/http"
+	"os"
 	"sync"
 	"time"
 
@@ -668,6 +669,11 @@ func main() {
 	e.POST("/api/room", createRoom)
 	e.GET("/ws/room/:id", wsHandler)
 
-	log.Println("Server running on http://localhost:8080")
-	log.Fatal(e.Start(":8080"))
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+
+	log.Println("Server running on http://localhost:" + port)
+	log.Fatal(e.Start(":" + port))
 }
