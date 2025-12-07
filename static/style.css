@@ -1,0 +1,453 @@
+/* ─────────────────────────────────────────────────────────────────────────────── */
+/*   GLOBAL DARK THEME                                                             */
+/* ─────────────────────────────────────────────────────────────────────────────── */
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Inter", sans-serif;
+    background: #0d1117;
+    color: #dbe4ee;
+    user-select: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+h1,
+h3 {
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    margin-bottom: 14px;
+}
+
+.subtitle {
+    margin: 12px 0 6px;
+    text-align: left;
+    font-size: 18px;
+    opacity: 0.85;
+}
+
+.game-container {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────── */
+/*   BUTTONS                                                                        */
+/* ─────────────────────────────────────────────────────────────────────────────── */
+
+.btn {
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+    font-size: 16px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+.primary {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: #fff;
+}
+
+.success {
+    background: linear-gradient(135deg, #0ea171, #10b981);
+    color: white;
+}
+
+.danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+}
+
+.start {
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+    color: black;
+}
+
+.small {
+    padding: 7px 14px;
+    font-size: 14px;
+}
+
+.exit-btn {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 80;
+    opacity: 0.7;
+}
+
+.exit-btn:hover {
+    opacity: 1;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────── */
+/*   JOIN FORM STYLES                                                               */
+/* ─────────────────────────────────────────────────────────────────────────────── */
+
+.join-block {
+    background: rgba(255, 255, 255, 0.04);
+    padding: 26px;
+    border-radius: 16px;
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border: 1px solid #30363d;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(8px);
+}
+
+.join-block label {
+    font-size: 15px;
+    opacity: 0.8;
+}
+
+.join-block input {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #161b22;
+    border: 1px solid #30363d;
+    color: #dbe4ee;
+    font-size: 15px;
+    transition: 0.25s;
+}
+
+.join-block input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
+}
+
+.copy-btn {
+    margin-top: -2px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.25s;
+}
+
+.copy-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────── */
+/*   TABLE PILES                                                                     */
+/* ─────────────────────────────────────────────────────────────────────────────── */
+
+.table-area {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px 0;
+    padding: 0 12px;
+}
+
+.pile-block {
+    text-align: center;
+}
+
+.pile-title {
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+.pile-count {
+    background: #161b22;
+    padding: 14px;
+    border-radius: 14px;
+    width: 70px;
+    height: 70px;
+    font-size: 28px;
+    border: 1px solid #30363d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    box-shadow: 0 0 12px rgba(37, 99, 235, 0.2);
+}
+
+.discard-animation {
+    animation: discardDrop 0.35s ease forwards;
+}
+
+@keyframes discardDrop {
+    0% {
+        transform: scale(1.15);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────── */
+/*   ROUND INFO                                                                      */
+/* ─────────────────────────────────────────────────────────────────────────────── */
+
+.round-info {
+    font-size: 18px;
+    opacity: 0.9;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.fixed-rank {
+    color: #3b82f6;
+    font-size: 26px;
+    font-weight: 900;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────── */
+/*   LOG PANEL                                                                        */
+/* ─────────────────────────────────────────────────────────────────────────────── */
+
+.log-panel {
+    max-height: 230px;
+    overflow-y: auto;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid #30363d;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(6px);
+}
+
+.log-entry {
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    opacity: 0;
+    animation: fadeInLog 0.35s forwards;
+}
+
+@keyframes fadeInLog {
+    to {
+        opacity: 1;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────── */
+/*   RANK PICKER                                                                     */
+/* ─────────────────────────────────────────────────────────────────────────────── */
+
+.rank-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.rank-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: #161b22;
+    border: 1px solid #30363d;
+    font-weight: 800;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.rank-btn:hover {
+    background: #1e2630;
+    transform: translateY(-2px);
+}
+
+.rank-selected {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 0 12px rgba(59, 130, 246, 0.6);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────── */
+/*   SELECTED CARDS ZONE                                                            */
+/* ─────────────────────────────────────────────────────────────────────────────── */
+
+.selected-zone {
+    min-height: 140px;
+    border: 2px dashed rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    transition: 0.3s ease;
+}
+
+.selected-zone.drag-over {
+    background: rgba(59, 130, 246, 0.15);
+    border-color: rgba(59, 130, 246, 0.45);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────── */
+/*   HAND                                                                            */
+/* ─────────────────────────────────────────────────────────────────────────────── */
+
+.hand {
+    min-height: 155px;
+    padding: 12px;
+    gap: 12px;
+    overflow-x: auto;
+    display: flex;
+    flex-wrap: nowrap;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────── */
+/*   CARD                                                                            */
+/* ─────────────────────────────────────────────────────────────────────────────── */
+
+.card {
+    width: 92px;
+    height: 138px;
+    background: linear-gradient(135deg, #ececec, #cfcfcf);
+    border-radius: 14px;
+    border: 2px solid #1f242e;
+    color: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    font-weight: 800;
+    cursor: grab;
+    transition: 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 6px 26px rgba(255, 255, 255, 0.15);
+}
+
+.card.dragging {
+    opacity: 0.5;
+    transform: scale(1.05);
+}
+
+.card.drop-animate {
+    animation: cardDrop 0.25s ease;
+}
+
+@keyframes cardDrop {
+    0% {
+        transform: scale(1.1) translateY(-6px);
+    }
+
+    100% {
+        transform: scale(1.0) translateY(0);
+    }
+}
+
+.dark .card {
+    background: linear-gradient(135deg, #202830, #313b45);
+    color: #f1f1f1;
+}
+
+/* Ранговые цвета */
+.card[data-rank="A"],
+.card[data-rank="K"] {
+    color: #bf616a;
+}
+
+.card[data-rank="Q"],
+.card[data-rank="J"] {
+    color: #d08770;
+}
+
+.card[data-rank="10"],
+.card[data-rank="9"] {
+    color: #ebcb8b;
+}
+
+.card[data-rank="8"],
+.card[data-rank="7"] {
+    color: #a3be8c;
+}
+
+.card[data-rank="6"],
+.card[data-rank="5"] {
+    color: #88c0d0;
+}
+
+.card[data-rank="4"],
+.card[data-rank="3"],
+.card[data-rank="2"] {
+    color: #81a1c1;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────── */
+/*   PLAYERS AROUND TABLE                                                            */
+/* ─────────────────────────────────────────────────────────────────────────────── */
+
+.players-around {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+}
+
+.player-seat {
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid #30363d;
+    min-width: 120px;
+    text-align: center;
+    transition: 0.25s ease;
+}
+
+.player-turn {
+    border-color: #3b82f6;
+    box-shadow: 0 0 12px rgba(59, 130, 246, 0.5);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────── */
+/*   ACTION PANEL                                                                    */
+/* ─────────────────────────────────────────────────────────────────────────────── */
+
+.action-panel {
+    margin-top: 16px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+@media (max-width: 640px) {
+    .action-panel {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 14px;
+        backdrop-filter: blur(10px);
+        background: rgba(13, 17, 23, 0.95);
+        z-index: 50;
+    }
+
+    .hand {
+        margin-bottom: 120px;
+    }
+}
+
+/* END */

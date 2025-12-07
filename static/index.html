@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Верю — Не верю (Online)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="dark">
+    <!-- EXIT BUTTON -->
+    <button id="exitBtn" class="btn small danger exit-btn">Выйти</button>
+
+    <div id="game" class="game-container">
+      <!-- ─────────────────────────────────────────────────────────────── -->
+      <!--   JOIN SCREEN                                                  -->
+      <!-- ─────────────────────────────────────────────────────────────── -->
+      <div id="joinScreen" class="screen">
+        <h1>Верю — Не верю</h1>
+
+        <div class="join-block">
+          <label>Ваше имя:</label>
+          <input id="nameInput" type="text" placeholder="Введите имя" />
+
+          <label>ID комнаты:</label>
+          <input id="roomInput" type="text" placeholder="ID комнаты" />
+
+          <button id="copyLinkBtn" class="copy-btn">Скопировать ссылку</button>
+
+          <button id="createBtn" class="btn primary">Создать комнату</button>
+          <button id="joinBtn" class="btn success">Присоединиться</button>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────────────────────────────────── -->
+      <!--   GAME SCREEN                                                  -->
+      <!-- ─────────────────────────────────────────────────────────────── -->
+      <div id="playScreen" class="screen hidden">
+        <!-- PLAYERS -->
+        <div id="playersAround" class="players-around"></div>
+
+        <!-- TABLE PILES -->
+        <div class="table-area">
+          <div class="pile-block">
+            <div class="pile-title">Колода</div>
+            <div class="pile-count" id="deckCount">0</div>
+          </div>
+
+          <div class="pile-block">
+            <div class="pile-title">Стол</div>
+            <div class="pile-count" id="centerCount">0</div>
+          </div>
+
+          <div class="pile-block">
+            <div class="pile-title">Сброс</div>
+            <div class="pile-count" id="discardCount">0</div>
+          </div>
+        </div>
+
+        <!-- FIXED RANK DISPLAY -->
+        <div id="roundInfo" class="round-info hidden">
+          <span>Играем ранг:</span>
+          <span id="fixedRankValue" class="fixed-rank"></span>
+        </div>
+
+        <!-- LOG PANEL -->
+        <div class="log-panel">
+          <h3>Лог игры</h3>
+          <div id="logList" class="log-list"></div>
+        </div>
+
+        <!-- RANK PICKER -->
+        <h3 class="subtitle">Выберите ранг</h3>
+        <div id="rankPicker" class="rank-picker"></div>
+
+        <!-- SELECTED CARDS -->
+        <h3 class="subtitle">Выбранные карты</h3>
+        <div id="selectedZone" class="selected-zone"></div>
+
+        <!-- HAND -->
+        <h3 class="subtitle">Ваши карты</h3>
+        <div id="hand" class="hand" data-sortable></div>
+
+        <!-- ACTION PANEL -->
+        <div class="action-panel">
+          <button id="playBtn" class="btn primary">Положить</button>
+          <button id="trustBtn" class="btn success">Верю</button>
+          <button id="doubtBtn" class="btn danger">Не верю</button>
+          <button id="startBtn" class="btn start hidden">Старт</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="app.js"></script>
+  </body>
+</html>
